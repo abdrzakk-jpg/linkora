@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     DB_PORT: str
     DB_NAME: str
     ENVIRONMENT: str
+    CLIENT_URL: str
 
     class Config: #*=> to set env vars source
         env_file = ".env"
