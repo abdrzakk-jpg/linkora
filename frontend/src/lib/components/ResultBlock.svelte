@@ -31,19 +31,19 @@
     {#if urlValid === true}
       <span class="inline-flex items-center gap-[0.3rem] px-2 py-[0.2rem] rounded-[2px]
                    text-[11px] font-semibold tracking-[0.01em] leading-normal
-                   bg-[#f0fff4] dark:bg-[rgba(48,209,88,0.1)]
-                   text-[#34c759] dark:text-[#30d158]
-                   border border-[rgba(52,199,89,0.25)] dark:border-[rgba(48,209,88,0.2)]">
-        <span class="w-[5px] h-[5px] rounded-full shrink-0 bg-[#34c759] dark:bg-[#30d158]"></span>
+                   bg-secondary/10
+                   text-secondary
+                   border border-secondary/25">
+        <span class="w-[5px] h-[5px] rounded-full shrink-0 bg-secondary"></span>
         Reachable
       </span>
     {:else if urlValid === false}
       <span class="inline-flex items-center gap-[0.3rem] px-2 py-[0.2rem] rounded-[2px]
                    text-[11px] font-semibold tracking-[0.01em] leading-normal
-                   bg-[#fffbeb] dark:bg-[rgba(255,214,10,0.08)]
-                   text-[#f59e0b] dark:text-[#ffd60a]
-                   border border-[rgba(245,158,11,0.25)] dark:border-[rgba(255,214,10,0.2)]">
-        <span class="w-[5px] h-[5px] rounded-full shrink-0 bg-[#f59e0b] dark:bg-[#ffd60a]"></span>
+                   bg-warning/10
+                   text-warning
+                   border border-warning/25">
+        <span class="w-[5px] h-[5px] rounded-full shrink-0 bg-warning"></span>
         Unreachable
       </span>
     {/if}
@@ -65,7 +65,7 @@
         class="flex-1 min-w-0 h-11 px-3.5
                bg-[#fafafc] dark:bg-[#252527]
                border border-[#e8e8ed] dark:border-[#2c2c2e]
-               text-sm text-[#5856d6] dark:text-[#7d7aff]
+               text-sm text-primary
                cursor-default overflow-hidden text-ellipsis whitespace-nowrap
                outline-none focus:border-[#d2d2d7] dark:focus:border-[#38383a] focus:shadow-none"
       />
@@ -79,8 +79,8 @@
                transition-[background-color,color,border-color,transform] duration-100
                active:scale-95
                {copied
-                 ? 'bg-[#f0fff4] dark:bg-[rgba(48,209,88,0.1)] border border-[rgba(52,199,89,0.25)] dark:border-[rgba(48,209,88,0.2)] text-[#34c759] dark:text-[#30d158]'
-                 : 'bg-white dark:bg-[#2c2c2e] border border-[#d2d2d7] dark:border-[#38383a] text-[#6e6e73] dark:text-[#aeaeb2] hover:bg-[#e8e8ed] dark:hover:bg-[#2c2c2e] hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7]'}"
+                 ? 'bg-secondary/10 border border-secondary/25 text-secondary'
+                 : 'bg-white dark:bg-[#2c2c2e] border border-[#d2d2d7] dark:border-[#38383a] text-[#6e6e73] dark:text-[#aeaeb2] hover:bg-primary/10 hover:border-primary/40 hover:text-primary'}"
       >
         {#if copied}
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -107,7 +107,7 @@
                bg-white dark:bg-[#2c2c2e]
                border border-[#d2d2d7] dark:border-[#38383a]
                text-[#6e6e73] dark:text-[#aeaeb2]
-               hover:bg-[#e8e8ed] dark:hover:bg-[#2c2c2e] hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7]
+               hover:bg-primary/10 hover:border-primary/40 hover:text-primary
                transition-[background-color,color,border-color,transform] duration-100
                active:scale-95"
       >
@@ -122,9 +122,9 @@
 
   {#if urlValid === false}
     <p class="text-[13px] leading-normal tracking-[-0.01em] px-3 py-2.5
-              text-[#f59e0b] dark:text-[#ffd60a]
-              bg-[#fffbeb] dark:bg-[rgba(255,214,10,0.08)]
-              border border-[rgba(245,158,11,0.25)] dark:border-[rgba(255,214,10,0.2)]">
+              text-warning
+              bg-warning/10
+              border border-warning/25">
       Link created — but the original URL appears unreachable.
       Double-check the address before sharing.
     </p>

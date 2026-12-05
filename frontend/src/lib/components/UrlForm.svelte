@@ -32,15 +32,14 @@
              bg-white dark:bg-[#2c2c2e]
              border text-[15px] tracking-[-0.02em]
              text-[#1d1d1f] dark:text-[#f5f5f7]
-             caret-[#5856d6] dark:caret-[#7d7aff]
+             caret-primary
              placeholder:text-[#aeaeb2] dark:placeholder:text-[#636366]
              outline-none transition-[border-color,box-shadow,background]
-             focus:border-[#5856d6] dark:focus:border-[#7d7aff]
-             focus:shadow-[0_0_0_2.5px_rgba(88,86,214,0.12)]
-             dark:focus:shadow-[0_0_0_2.5px_rgba(125,122,255,0.15)]
+             focus:border-primary
+             focus:shadow-[0_0_0_2.5px_rgba(43,175,192,0.14)]
              disabled:opacity-[0.45] disabled:cursor-not-allowed
              {error
-               ? 'border-[#ff3b30] dark:border-[#ff453a] focus:!shadow-[0_0_0_2.5px_rgba(255,59,48,0.14)]'
+               ? 'border-error focus:!shadow-[0_0_0_2.5px_rgba(232,49,81,0.16)]'
                : 'border-[#d2d2d7] dark:border-[#38383a]'}"
     />
   </div>
@@ -48,10 +47,10 @@
   {#if error}
     <div role="alert"
          class="flex items-start gap-[0.45rem] px-3 py-2.5
-                bg-[#fff5f5] dark:bg-[rgba(255,69,58,0.1)]
-                border border-[rgba(255,59,48,0.25)] dark:border-[rgba(255,69,58,0.2)]
+                bg-error/10
+                border border-error/25
                 text-[13px] leading-[1.45]
-                text-[#ff3b30] dark:text-[#ff453a]">
+                text-error">
       <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"
            class="shrink-0 mt-[1px]">
         <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5" />
@@ -68,8 +67,8 @@
     disabled={!canSubmit}
     aria-busy={loading}
     class="flex items-center justify-center gap-[0.45rem] w-full h-11 px-5
-           bg-[#5856d6] dark:bg-[#7d7aff]
-           enabled:hover:bg-[#3634c7] enabled:dark:hover:bg-[#9d9bff]
+           bg-primary
+           enabled:hover:bg-primary/90
            text-white text-[15px] tracking-[-0.02em]
            cursor-pointer transition-[background-color,opacity,transform] duration-100
            active:scale-[0.97]

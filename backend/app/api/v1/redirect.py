@@ -24,6 +24,7 @@ async def redirecting(id: str,  req: Request, db: Session = Depends(get_db)):
         id_query:models.Url = db.query(models.Url).filter(models.Url.id == id).first()
         # check the id validation
         if id_query is None:
+            logger.info(f"<{file}>:: Requested NotFound ID: [{id}]")
             # redirect user to "404-NotFound" page in client-side
             return RedirectResponse(f"{req.url.scheme}://{cfg.CLIENT_URL}/re/{id}")
         
