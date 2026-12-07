@@ -10,6 +10,5 @@ export default {
         error: "#E83151",
       },
     },
-    //   },
   },
 };

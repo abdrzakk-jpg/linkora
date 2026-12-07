@@ -2,15 +2,15 @@
 from fastapi.requests import Request
 from app.core.logger import logger
 from app.utils.utils import src
-from fastapi import status
-from fastapi import HTTPException
-from fastapi import Depends
+from fastapi import status, HTTPException, Depends
 from fastapi.responses import RedirectResponse
 from fastapi import APIRouter
 from app import models
 from app.db.src import get_db
 from sqlalchemy.orm import Session
 from app.core.config import settings as cfg
+
+
 router = APIRouter(
     prefix="/v1"
 )

@@ -1,7 +1,4 @@
 
-#from app.controllers.validators import URL_validation_handler
-#from fastapi.exceptions import RequestValidationError
-
 from app.utils.utils import src
 from app.core.logger import logger
 from app.api.v1 import redirect, short_url  # import routers
