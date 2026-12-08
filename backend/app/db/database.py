@@ -18,11 +18,11 @@ is_connected = False
 engine = create_engine(SQLALCHMY_DATABASE_URL)
 while (is_connected!=True):
     try:
-        engine.connect()
+        engine.connect() # force engine to connect
         is_connected=True
         logger.success("DataBase Connection Successded !")
         
-    except OperationalError as exc: # Retry In Fail case
+    except OperationalError as exc: # Catch Connection Faliure
         logger.error("DB Connection Error, Retrying ...")
         pred("DB Connection Error, Retrying ...")
         sleep(3)
