@@ -10,6 +10,8 @@ from app import models
 from app.db.src import get_db
 from sqlalchemy.orm import Session
 from app.core.config import settings as cfg
+from app.core.config import limiter
+
 
 
 router = APIRouter(
@@ -18,7 +20,8 @@ router = APIRouter(
 file = src(__file__)
 
 @router.get("/re/{id}", status_code=status.HTTP_307_TEMPORARY_REDIRECT)
-async def redirecting(id: str,  req: Request, db: Session = Depends(get_db)):
+@limiter.limit("20/minute")
+async def redirecting(id: str,  request: Request, db: Session = Depends(get_db)):
     """ Redirect The to original URL """
     
     try:
@@ -27,10 +30,10 @@ async def redirecting(id: str,  req: Request, db: Session = Depends(get_db)):
         if id_query is None:
             logger.info(f"<{file}>:: Requested NotFound ID: [{id}]")
             # redirect user to "404-NotFound" page in client-side
-            return RedirectResponse(f"{req.url.scheme}://{cfg.CLIENT_URL}/re/{id}")
+            return RedirectResponse(f"{request.url.scheme}://{cfg.CLIENT_URL}/re/{id}", status_code=status.HTTP_307_TEMPORARY_REDIRECT)
         
         logger.info(f"<{file}>:: Redirect destnation: [{id_query.id}]--to->[{id_query.long_url}]")
-        return RedirectResponse(str(id_query.long_url))
+        return RedirectResponse(str(id_query.long_url), status_code=status.HTTP_307_TEMPORARY_REDIRECT)
 
 
     except HTTPException : raise # ignore HTTPExceptions

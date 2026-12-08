@@ -1,5 +1,6 @@
 
 
+
 from app.utils.utils import src
 from fastapi import APIRouter, Depends, HTTPException, status, Request
 from app.utils.url_ops import valid_url, gen_url_id, create_redirect_url
@@ -10,6 +11,7 @@ from app.schemas import  Response, URL
 from sqlalchemy.orm.session import Session
 from sqlalchemy.exc import OperationalError
 from app.core.logger import logger
+from app.core.config import limiter
 
 
 router = APIRouter(
@@ -18,11 +20,12 @@ router = APIRouter(
 file = src(__file__)
 
 @router.post("/sh", status_code=status.HTTP_201_CREATED, response_model=Response)
-async def url_short( req: Request, db: Session = Depends(get_db), url: URL = Depends(valid_url)):
+@limiter.limit("15/minute")
+async def url_short( request: Request, db: Session = Depends(get_db), url: URL = Depends(valid_url)):
     # Create New Redirect-URL
     try:
         
-        base_url = req.base_url._url # base url 
+        base_url = request.base_url._url # base url 
         query_search = db.query(Url).filter(Url.long_url == url.url.unicode_string()).first()
         
         # if the url is already registered

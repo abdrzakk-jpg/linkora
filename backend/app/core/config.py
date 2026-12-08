@@ -1,9 +1,14 @@
 # * define env variables-loaders
 
+
+from slowapi.util import get_remote_address
+from slowapi import Limiter
 from rich import print
 from app.core.logger import logger
 from pydantic_settings import BaseSettings
-
+from pydantic import ValidationError
+from redis import Redis, ConnectionError
+from redis.exceptions import AuthenticationError
 
 class Settings(BaseSettings):
     """App Settings & variable environments"""
@@ -17,7 +22,8 @@ class Settings(BaseSettings):
     ENVIRONMENT: str
     CLIENT_URL: str
     ALLOWED_ORIGINS: tuple # load a tuple of allowed origins 
-
+    REDIS_PASSWORD: str 
+    
     class Config:  # *=> to set env vars source
         env_file = ".env"
 
@@ -28,13 +34,26 @@ try:
     
     # allowed requests origins
     allowed_origins = settings.ALLOWED_ORIGINS
+    REDIS_URI=f"redis://:{settings.REDIS_PASSWORD}@localhost:6379"
     
+    limiter = Limiter( # create Limiter Instance
+            key_func=get_remote_address,
+            storage_uri=REDIS_URI
+    )
+
+    logger.success("App Configuration's Loaded !")
     
-except Exception as exc:
-    print(Settings().ALLOWED_ORIGINS)
+except AuthenticationError as exc:
+    print(f"[red][!]Faild To AUTHENTICATE\ndetails:{exc} ![red]")
+    
+except ValidationError as exc:
     print("[red][!]Unable To Reach `.env` file ![red]")
     logger.error(f"Failed To Reach `.env` file with reason:{exc}")
 
+except ConnectionError as exc:
+    print("[red][!]Can not Connect To Redis !, did you run it docker container ? [red]")
+    logger.error(f"Redis Refuesd To Connect, more details:{exc}")
 
-
-
+except Exception as exc:
+    print(f"[red][!]Unknown Error Occured!\ndetails:{exc}[/red]")
+    logger.error(f"[red][!]Unknown Error Occured!\ndetails:{exc}[/red]")
