@@ -1,4 +1,3 @@
-
 # * define env variables-loaders
 
 from rich import print
@@ -7,7 +6,8 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    """ App Settings & variable environments """
+    """App Settings & variable environments"""
+
     # ==>DB<==
     DB_PASSWORD: str
     DB_USERNAME: str
@@ -16,21 +16,25 @@ class Settings(BaseSettings):
     DB_NAME: str
     ENVIRONMENT: str
     CLIENT_URL: str
+    ALLOWED_ORIGINS: tuple # load a tuple of allowed origins 
 
-    class Config: #*=> to set env vars source
+    class Config:  # *=> to set env vars source
         env_file = ".env"
+
 
 try:
     # create an instance
     settings = Settings()
+    
+    # allowed requests origins
+    allowed_origins = settings.ALLOWED_ORIGINS
+    
+    
 except Exception as exc:
+    print(Settings().ALLOWED_ORIGINS)
     print("[red][!]Unable To Reach `.env` file ![red]")
     logger.error(f"Failed To Reach `.env` file with reason:{exc}")
 
 
-# allowed requests origins 
-allowed_origins = [
-    "http://localhost:5173",
-    "http://localhost:5174",
-    "http://localhost:5175",
-]
+
+

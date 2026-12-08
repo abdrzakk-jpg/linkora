@@ -8,6 +8,7 @@ from app.models import Url
 from app.db.src import get_db
 from app.schemas import  Response, URL
 from sqlalchemy.orm.session import Session
+from sqlalchemy.exc import OperationalError
 from app.core.logger import logger
 
 
@@ -55,6 +56,11 @@ async def url_short( req: Request, db: Session = Depends(get_db), url: URL = Dep
             valid=url.valid
         )
     except HTTPException : raise
+    except OperationalError as e: #checks if the database had errors to connect/execute qureies
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Unable To Create URL Due to Server Error's...."
+        )
     
     except Exception as e:
         db.rollback()

@@ -1,4 +1,5 @@
 
+from sqlalchemy.exc import OperationalError
 from fastapi.requests import Request
 from app.core.logger import logger
 from app.utils.utils import src
@@ -31,8 +32,13 @@ async def redirecting(id: str,  req: Request, db: Session = Depends(get_db)):
         logger.info(f"<{file}>:: Redirect destnation: [{id_query.id}]--to->[{id_query.long_url}]")
         return RedirectResponse(str(id_query.long_url))
 
+
     except HTTPException : raise # ignore HTTPExceptions
-    
+    except OperationalError as e: #checks if the database had errors to connect/execute qureies
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Unable To Continue Due to Server Error's...."
+        )
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
