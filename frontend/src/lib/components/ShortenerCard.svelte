@@ -38,6 +38,8 @@
         };
       } else if (res.status === 500) {
         error = { kind: '500', message: 'Server error. Try again in a moment.' };
+      } else if (res.status === 429) {
+        error = { kind: '429', message: 'Too Many Requests, STOP SPAMMING' };
       } else {
         error = { kind: '500', message: `Unexpected response (${res.status}).` };
       }

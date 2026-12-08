@@ -19,10 +19,14 @@ class Settings(BaseSettings):
     DB_HOSTNAME: str
     DB_PORT: str
     DB_NAME: str
+    # ==>APP<==
     ENVIRONMENT: str
     CLIENT_URL: str
-    ALLOWED_ORIGINS: tuple # load a tuple of allowed origins 
+    # ==>REDIS<==
     REDIS_PASSWORD: str 
+    REDIS_PORT: int 
+    REDIS_HOST: str 
+    REDIS_URL: str 
     
     class Config:  # *=> to set env vars source
         env_file = ".env"
@@ -33,13 +37,29 @@ try:
     settings = Settings()
     
     # allowed requests origins
-    allowed_origins = settings.ALLOWED_ORIGINS
-    REDIS_URI=f"redis://:{settings.REDIS_PASSWORD}@localhost:6379"
+    allowed_origins = [settings.CLIENT_URL]
+    print(allowed_origins)
+    
+    # redis url
+    REDIS_URI=settings.REDIS_URL
+    
+    # redis instance (to add cache support to endpoints)
+    redis = Redis(
+        host=settings.REDIS_HOST, 
+        port=settings.REDIS_PORT, 
+        decode_responses=True, 
+        password=settings.REDIS_PASSWORD
+    )
+
+    if not redis.ping(): # check redis connection
+        raise ConnectionError()
+    
     
     limiter = Limiter( # create Limiter Instance
             key_func=get_remote_address,
             storage_uri=REDIS_URI
     )
+    
 
     logger.success("App Configuration's Loaded !")
     
@@ -56,4 +76,4 @@ except ConnectionError as exc:
 
 except Exception as exc:
     print(f"[red][!]Unknown Error Occured!\ndetails:{exc}[/red]")
-    logger.error(f"[red][!]Unknown Error Occured!\ndetails:{exc}[/red]")
+    logger.error(f"[!]Unknown Error Occured!\ndetails:{exc}")

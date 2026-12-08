@@ -10,7 +10,7 @@ services:
         - ${REDIS_PASSWORD} # must be loadded from .env
 
         ports:
-        - "127.0.0.1:6379:6379"
+        - "${REDIS_HOST}:${REDIS_PORT}:${REDIS_PORT}"
 
         volumes:
         - redis_data:/data
