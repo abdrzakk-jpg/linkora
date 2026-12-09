@@ -15,3 +15,15 @@ class URL(BaseModel):
 class URLRequest(BaseModel):
     """Request Structure (url only)"""
     url: HttpUrl
+
+
+# User Schmeas (For Req's & Res)
+
+class UserSignUpSchema(BaseModel):
+    email: str
+    username: str
+    password: str
+    
+class UserSignInSchema(BaseModel):
+    username: str
+    password: str

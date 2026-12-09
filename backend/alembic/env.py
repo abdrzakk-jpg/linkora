@@ -7,6 +7,7 @@ from alembic import context
 from app.db import SQLALCHMY_DATABASE_URL
 from app.models import Base # import from models for --autogenerate
 
+
 print( SQLALCHMY_DATABASE_URL )
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
