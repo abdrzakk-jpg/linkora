@@ -2,7 +2,9 @@
   import CardHeader from './CardHeader.svelte';
   import UrlForm from './UrlForm.svelte';
   import ResultBlock from './ResultBlock.svelte';
-
+  
+  let V1_ENDPOINT_URL = import.meta.env.VITE_V1_SHORT_ENDPOINT
+  
   let shortUrl = $state('');
   let urlValid = $state(null);
   let loading = $state(false);
@@ -10,6 +12,7 @@
 
   let hasResult = $derived(shortUrl !== '');
 
+  console.log(V1_ENDPOINT_URL);
   async function shorten(url) {
     if (loading || !url) return;
 
@@ -17,9 +20,9 @@
     error = null;
     shortUrl = '';
     urlValid = null;
-
+    
     try {
-      const res = await fetch('http://localhost:8000/v1/sh', {
+      const res = await fetch(V1_ENDPOINT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url }),

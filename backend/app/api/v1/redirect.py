@@ -34,7 +34,7 @@ async def redirecting(id: str,  request: Request, db: Session = Depends(get_db))
         if id_query is None:
             logger.info(f"<{file}>:: Requested NotFound ID: [{id}]")
             # redirect user to "404-NotFound" page in client-side
-            return RedirectResponse(f"{request.url.scheme}://{env.CLIENT_URL}/re/{id}", status_code=status.HTTP_307_TEMPORARY_REDIRECT)
+            return RedirectResponse(f"{env.CLIENT_URL}re/{id}", status_code=status.HTTP_307_TEMPORARY_REDIRECT)
         
         redis.set(id, str(id_query.long_url), ex=60) # add the id to cache & save for 60s 
         

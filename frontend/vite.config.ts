@@ -49,9 +49,6 @@ export default defineConfig({
 		]
 	},
 	server:{
-		proxy:{
-			"v1/": "http://localhost:8000"
-		},
 		fs:{
 			allow:["./tailwind.config.js"]
 		}

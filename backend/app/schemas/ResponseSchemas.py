@@ -1,7 +1,7 @@
 
 #* Define Schema of Expected Outputs 
 
-from app.schemas import URL
+from .RequestSchemas import URL
 
 
 class Response(URL):

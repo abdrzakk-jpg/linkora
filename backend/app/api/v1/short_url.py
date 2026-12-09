@@ -43,7 +43,7 @@ async def url_short( request: Request, db: Session = Depends(get_db), url: URL =
             
             redis.hset(url_string, mapping={
                 "id": str(query_search.id), 
-                "valid": int(query_search.valid) ## replace False=0, True=1, then in reconvert to `bool` on fetch-proccess
+                "valid": int(query_search.id) ## replace False=0, True=1, then in reconvert to `bool` on fetch-proccess
             })
             
             return Response(

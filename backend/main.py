@@ -4,11 +4,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from scalar_fastapi import Layout, Theme, get_scalar_api_reference
-from app.utils.utils import src
-from app.core.logger import logger
+from app.utils import src
 from app.api import v1_redirect, v1_short_url  # import routers
 from app.db import Base, engine
-from app.core.config import limiter, allowed_origins, settings as env
+from app.core import (limiter, allowed_origins, settings as env, logger)
 
 
 # creating FastAPI instance 
@@ -23,7 +22,7 @@ file = src(__file__)
 # init the CORS-MidllWare
 app.add_middleware(
     CORSMiddleware, 
-    allow_origins=allowed_origins, # 
+    allow_origins=["*"] if env.ENVIRONMENT != "production" else allowed_origins, # 
     allow_credentials=True,
     allow_methods=["*"], # GET, POST,PUT,PATCH,DELETE,OPTIONS ...
     allow_headers=["*"], # 
@@ -58,9 +57,7 @@ app.include_router(v1_short_url.router)
 app.include_router(v1_redirect.router)
 
 
+
+app.add_exception_handler(RateLimitExceeded, handler=_rate_limit_exceeded_handler)
+
 logger.success(f"<{file}>:: Status: ALIVE")
-
-
-
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)

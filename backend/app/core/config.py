@@ -1,13 +1,13 @@
-# * define env variables-loaders
+# * define config variables-loaders
 
 
 from slowapi.util import get_remote_address
 from slowapi import Limiter
 from rich import print
-from app.core import logger
+from .logger import logger
 from pydantic_settings import BaseSettings
 from pydantic import ValidationError
-from redis import Redis, ConnectionError
+from redis import Redis
 from redis.exceptions import AuthenticationError
 
 class Settings(BaseSettings):
@@ -38,16 +38,15 @@ try:
     
     # allowed requests origins
     allowed_origins = [settings.CLIENT_URL]
-    print(allowed_origins)
     
     # redis url
     REDIS_URI=settings.REDIS_URL
     
     # redis instance (to add cache support to endpoints)
     redis = Redis(
-        host=settings.REDIS_HOST, 
-        port=settings.REDIS_PORT, 
-        decode_responses=True, 
+        host=settings.REDIS_HOST,
+        port=settings.REDIS_PORT,
+        decode_responses=True,
         password=settings.REDIS_PASSWORD
     )
 
@@ -64,7 +63,7 @@ try:
     logger.success("App Configuration's Loaded !")
     
 except AuthenticationError as exc:
-    print(f"[red][!]Faild To AUTHENTICATE\ndetails:{exc} ![red]")
+    print(f"[red][!]REDIS:Faild To AUTHENTICATE\ndetails:{exc} ![red]")
     
 except ValidationError as exc:
     print("[red][!]Unable To Reach `.env` file ![red]")
