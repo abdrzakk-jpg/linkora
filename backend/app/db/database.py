@@ -1,9 +1,8 @@
 
 
 from time import sleep
-from app.utils.colors import pred
-from app.core.logger import logger
-from app.core.config import settings as env
+from app.utils import pred
+from app.core import settings as env, logger
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker

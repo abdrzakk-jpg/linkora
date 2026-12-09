@@ -2,7 +2,7 @@
 #* Define URL's operations
 from typing import Any
 from app.schemas import URL, URLRequest
-from app.controllers.async_request import async_get
+from app.controllers import async_get
 from random import choices
 from string import ascii_letters, digits
 from urllib.parse import urljoin 

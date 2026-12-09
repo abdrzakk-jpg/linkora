@@ -4,7 +4,7 @@
 from slowapi.util import get_remote_address
 from slowapi import Limiter
 from rich import print
-from app.core.logger import logger
+from app.core import logger
 from pydantic_settings import BaseSettings
 from pydantic import ValidationError
 from redis import Redis, ConnectionError

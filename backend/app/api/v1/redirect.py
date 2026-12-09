@@ -1,17 +1,15 @@
 
-from app.utils.colors import pyellow
-from sqlalchemy.exc import OperationalError
 from fastapi.requests import Request
-from app.core.logger import logger
-from app.utils.utils import src
 from fastapi import status, HTTPException, Depends
 from fastapi.responses import RedirectResponse
 from fastapi import APIRouter
-from app import models
-from app.db.src import get_db
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
-from app.core.config import settings as cfg, redis
-from app.core.config import limiter
+from app.core import logger
+from app.utils import src
+from app import models
+from app.db import get_db
+from app.core.config import settings as env, redis, limiter
 
 
 
@@ -36,7 +34,7 @@ async def redirecting(id: str,  request: Request, db: Session = Depends(get_db))
         if id_query is None:
             logger.info(f"<{file}>:: Requested NotFound ID: [{id}]")
             # redirect user to "404-NotFound" page in client-side
-            return RedirectResponse(f"{request.url.scheme}://{cfg.CLIENT_URL}/re/{id}", status_code=status.HTTP_307_TEMPORARY_REDIRECT)
+            return RedirectResponse(f"{request.url.scheme}://{env.CLIENT_URL}/re/{id}", status_code=status.HTTP_307_TEMPORARY_REDIRECT)
         
         redis.set(id, str(id_query.long_url), ex=60) # add the id to cache & save for 60s 
         

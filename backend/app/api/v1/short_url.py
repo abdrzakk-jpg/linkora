@@ -1,18 +1,15 @@
 
 
 
-from app.utils.colors import pyellow, pgreen
-from app.utils.utils import src
 from fastapi import APIRouter, Depends, HTTPException, status, Request
-from app.utils.url_ops import valid_url, gen_url_id, create_redirect_url
-from app import models
-from app.models import Url
-from app.db.src import get_db
-from app.schemas import  Response, URL
 from sqlalchemy.orm.session import Session
 from sqlalchemy.exc import OperationalError
-from app.core.logger import logger
-from app.core.config import limiter, redis
+from app.utils import valid_url, gen_url_id, create_redirect_url, src, pyellow, pgreen
+from app import models
+from app.models import Url
+from app.db import get_db
+from app.schemas import  Response, URL
+from app.core import limiter, redis, logger
 
 
 router = APIRouter(
