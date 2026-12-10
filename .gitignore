@@ -82,3 +82,10 @@ htmlcov/
 
 .DS_Store
 Thumbs.db
+
+
+
+# logs
+*/logs/*
+logs/
+/logs

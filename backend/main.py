@@ -5,7 +5,7 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from scalar_fastapi import Layout, Theme, get_scalar_api_reference
 from app.utils import src
-from app.api import v1_redirect, v1_short_url, v2_signup  # import routers
+from app.api import v1_redirect, v1_short_url, v2_signup, v2_signin  # import routers
 from app.db import Base, engine
 from app.core import (limiter, allowed_origins, settings as env, logger)
 
@@ -56,6 +56,7 @@ def home():
 app.include_router(v1_short_url.router)
 app.include_router(v1_redirect.router)
 app.include_router(v2_signup.router)
+app.include_router(v2_signin.router)
 
 
 

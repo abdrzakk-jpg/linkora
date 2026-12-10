@@ -12,8 +12,7 @@ from fastapi import APIRouter
 from sqlalchemy.orm import Session
 from app.utils import src, hash_pwd
 from app.db import get_db
-from app.core.config import settings as env, redis, limiter
-
+from app.core.config import settings as env, limiter
 
 
 router = APIRouter(

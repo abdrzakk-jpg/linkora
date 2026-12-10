@@ -1,7 +1,6 @@
 
 from argon2 import PasswordHasher 
 from pathlib import Path
-from secrets import token_hex
 
 def src(f:str):
     "funcntion helps to locate logging-messages source(where log msg came from)"    

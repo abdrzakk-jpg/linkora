@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     REDIS_PORT: int 
     REDIS_HOST: str 
     REDIS_URL: str 
+    # ==>JWT<==
+    JWT_SECRET_PASSWORD:str
+    JWT_ALGORITHM :str
     
     class Config:  # *=> to set env vars source
         env_file = ".env"

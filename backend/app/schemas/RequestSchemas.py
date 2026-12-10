@@ -1,6 +1,7 @@
 
 #* Define Schema of Expected Inputs
 
+from fastapi.security.oauth2 import OAuth2PasswordRequestForm
 from pydantic import BaseModel, HttpUrl
 
 
@@ -24,6 +25,6 @@ class UserSignUpSchema(BaseModel):
     username: str
     password: str
     
-class UserSignInSchema(BaseModel):
+class UserSignInSchema(OAuth2PasswordRequestForm):
     username: str
     password: str
