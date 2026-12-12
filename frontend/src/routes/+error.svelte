@@ -7,9 +7,9 @@
     import { errMessagesObj } from "../../static/errorMessages";
     import { onMount } from "svelte";
 
-    let page_status = $state(page.status);
-    let errMsg = errMessagesObj[String(page_status)]; // convert status_code to string to reach the target erro & err_message
-
+    let page_status: number = $state(page.status);
+    let errMsg: string = errMessagesObj[String(page_status)]; // convert status_code to string to reach the target erro & err_message
+    console.log(page_status)
     onMount(() => {
         document.title = page_status+" "+errMsg.split(":")[0];
     });

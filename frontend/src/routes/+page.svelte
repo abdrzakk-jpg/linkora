@@ -1,5 +1,4 @@
 <script>
-  import "../app.css";
   import ShortenerCard from "#lib/components/ShortenerCard.svelte";
 </script>
 
@@ -7,7 +6,6 @@
   <title>Linkora</title>
   <meta name="description" content="Shorten any URL instantly." />
 </svelte:head>
-
 
 <div
   class="min-h-screen bg-[#f5f5f7] dark:bg-black text-[#1d1d1f] dark:text-[#f5f5f7] font-body transition-colors  **:rounded-lg" >

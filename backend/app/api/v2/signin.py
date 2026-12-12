@@ -2,7 +2,6 @@
 
 
 from app.schemas.TokenSchemas import Token
-from app.schemas.ResponseSchemas import SignUpResponse
 from app.core.oauth2 import create_access_token
 from app.core import logger
 from app.schemas.RequestSchemas import UserSignInSchema
@@ -12,7 +11,7 @@ from fastapi.requests import Request
 from fastapi import status, HTTPException, Depends
 from fastapi import APIRouter
 from sqlalchemy.orm import Session
-from app.utils import src, check_pwd
+from app.utils import src, check_pwd, pblue
 from app.db import get_db
 from app.core.config import  limiter
 
@@ -23,12 +22,13 @@ router = APIRouter(
 )
 file = src(__file__)
 
-@router.post("/signin", status_code=status.HTTP_202_ACCEPTED, response_model=SignUpResponse)
+@router.post("/signin", status_code=status.HTTP_200_OK)
 @limiter.limit("5/minute")
 async def signin(request: Request, user: UserSignInSchema=Depends(), db: Session = Depends(get_db)):
     try:
+        pblue(f"{user.username}")
         check_credentials_query = db.query(User).filter(User.username == user.username)
-        target_user  = check_credentials_query.first()
+        target_user = check_credentials_query.first()
         
         
         if target_user :
@@ -37,10 +37,17 @@ async def signin(request: Request, user: UserSignInSchema=Depends(), db: Session
                 logger.success(f"<{file}>:: New Login Detected With Login-ID: [{target_user.id}]")
                 token_data = {"id": str(target_user.id)}
                 new_access_token: Token = create_access_token(token_data)
-                return SignUpResponse(
-                    access_token=new_access_token.token,
-                    token_type="bearer"
-                )
+                response = JSONResponse(content="Logged In Successfuly !", status_code=status.HTTP_200_OK)
+                response.set_cookie(
+                    key="access_token",
+                    value=new_access_token.token,
+                    secure=True,
+                    httponly=True,
+                    samesite='lax'
+                )  # new response with saving token to the cookies directly
+                
+                return response
+            
             
         raise HTTPException(
             detail="Incorrect username or password",
