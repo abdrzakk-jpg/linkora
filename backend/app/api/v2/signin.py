@@ -1,6 +1,7 @@
 
 
 
+import argon2
 from app.schemas.TokenSchemas import Token
 from app.core.oauth2 import create_access_token
 from app.core import logger
@@ -37,28 +38,36 @@ async def signin(request: Request, user: UserSignInSchema=Depends(), db: Session
                 logger.success(f"<{file}>:: New Login Detected With Login-ID: [{target_user.id}]")
                 token_data = {"id": str(target_user.id)}
                 new_access_token: Token = create_access_token(token_data)
-                response = JSONResponse(content="Logged In Successfuly !", status_code=status.HTTP_200_OK)
+                
+                response = JSONResponse(content={'detail': "Logged In Successfuly"}, status_code=status.HTTP_200_OK)
+                
                 response.set_cookie(
                     key="access_token",
                     value=new_access_token.token,
-                    secure=True,
+                    secure=False,
                     httponly=True,
-                    samesite='lax'
+                    samesite='lax',
+                    path="/"
                 )  # new response with saving token to the cookies directly
                 
                 return response
             
-            
         raise HTTPException(
-            detail="Incorrect username or password",
+            detail={'detail':"Incorrect username or password"},
             status_code=status.HTTP_401_UNAUTHORIZED
         )
         
+        
     except HTTPException: 
         raise # raise HTTPException's
+    except argon2.exceptions.VerifyMismatchError:
+        raise HTTPException(
+            detail={'detail':"Incorrect username or password"},
+            status_code=status.HTTP_401_UNAUTHORIZED
+        )
     except Exception as exc:
         logger.error(exc)
         raise HTTPException(
-            detail="Unknokn Error Occured",
+            detail={'detail':"Unknokn Error Occured"},
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR
         )

@@ -7,14 +7,16 @@
     import Button from "#lib/components/ui/button/button.svelte";
     import "../../app.css";
     import {
-        faCircleCheck,
         faCircleXmark,
         faEye,
         faEyeSlash,
         faSpinner,
         faLink,
     } from "@fortawesome/free-solid-svg-icons";
+
     import Fa from "svelte-fa";
+    import Checkbox from "#lib/components/ui/checkbox/checkbox.svelte";
+
 
     let username = $state("");
     let password = $state("");
@@ -32,27 +34,33 @@
         error = null;
 
         try {
-            const response = await signinApi(username, password);
+            await signinApi(username, password).then(async response=>{
+                let data = await response.json();
+                
+                let resMsg = data.detail["detail"]
 
-            if (response?.ok) {
-                toast.success("تم تسجيل الدخول بنجاح!");
-                setTimeout(() => {
-                    goto("/");
-                }, 1000);
-            } else {
-                const errData = await response?.json().catch(() => ({}));
-                error =
-                    errData.data.content ||
-                    errData.message ||
-                    "فشل تسجيل الدخول. تحقق من بياناتك.";
-                toast.error(error);
-            }
+                if (response.ok) {
+                    toast.success(resMsg);
+                    setTimeout(() => {
+                        goto("/");
+                    }, 1000);
+                } else {
+                    error =
+                        resMsg ||
+                        "Please Check Your Username/Password";
+
+                    toast.error(error);
+                }
+            });
+
         } catch (err) {
             const message =
                 err instanceof Error
                     ? err.message
-                    : "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.";
+                    : "Unkown Error Occured";
             error = message;
+            console.log(error);
+            
             toast.error(message);
         } finally {
             loading = false;
@@ -68,6 +76,7 @@
 </svelte:head>
 
 <!-- Toaster should always be rendered -->
+
 <Toaster theme="system" position="top-right" />
 <div
     class="min-h-screen bg-[#f5f5f7] dark:bg-black text-[#1d1d1f] dark:text-[#f5f5f7] font-body transition-colors flex items-center justify-center py-8 px-4">
@@ -80,8 +89,7 @@
                     class="flex items-center justify-center gap-[0.45rem] mb-[0.45rem]">
                     <Fa
                         icon={faLink}
-                        class="w-5 h-5 shrink-0 text-primary"
-                        aria-hidden="true" />
+                        class="w-5 h-5 shrink-0 text-primary"/>
 
                     <span
                         class="font-display text-[1.3125rem] font-semibold tracking-[-0.022em] leading-none text-[#1d1d1f] dark:text-[#f5f5f7]">
@@ -143,7 +151,7 @@
                         <Input
                             placeholder="Strong Password"
                             id="password"
-                            type={showPassword ? "password" : "text"}
+                            type={showPassword ? "text" : "password"}
                             bind:value={password}
                             disabled={loading} />
                         <button
@@ -164,11 +172,9 @@
                 <div class="flex items-center justify-between">
                     <label
                         class="inline-flex items-center gap-2 cursor-pointer">
-                        <input
-                            type="checkbox"
+                        <Checkbox
                             bind:checked={remember}
-                            disabled={loading}
-                            class="w-4 h-4 shrink-0 rounded-[4px] border-[#d2d2d7] dark:border-[#38383a] text-primary focus:ring-2 focus:ring-primary/20 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-[#1c1c1e] transition-colors cursor-pointer" />
+                            disabled={loading}/>
                         <span
                             class="text-sm font-normal tracking-[-0.014em] leading-[1.43] text-[#6e6e73] dark:text-[#aeaeb2] select-none">
                             Remember Me

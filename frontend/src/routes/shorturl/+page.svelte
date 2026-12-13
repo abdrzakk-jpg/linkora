@@ -1,5 +1,6 @@
 <script>
   import ShortenerCard from "#lib/components/ShortenerCard.svelte";
+  let access_token = $props()
 </script>
 
 <svelte:head>
@@ -13,6 +14,6 @@
     class="min-h-screen flex items-center justify-center py-8 px-4
               max-[520px]:items-start max-[520px]:pt-14 max-[520px]:pb-4 max-[520px]:px-3"
   >
-    <ShortenerCard />
+    <ShortenerCard access_token={access_token}/>
   </div>
 </div>

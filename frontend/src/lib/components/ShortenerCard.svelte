@@ -1,19 +1,23 @@
-<script>
+<script lang="ts">
   import CardHeader from './CardHeader.svelte';
   import UrlForm from './UrlForm.svelte';
   import ResultBlock from './ResultBlock.svelte';
+
+
+  let access_token = $props()
   
-  let V1_ENDPOINT_URL = import.meta.env.VITE_V1_SHORT_ENDPOINT
+  console.info(access_token)
+  let V1_ENDPOINT_URL = import.meta.env.VITE_V1_SHORT_ENDPOINT  
   
-  let shortUrl = $state('');
-  let urlValid = $state(null);
-  let loading = $state(false);
-  let error = $state(null);
+  let shortUrl: string = $state("");
+  let urlValid: boolean|null = $state(false);
+  let loading: boolean = $state(false);
+  let error: boolean|null = $state(null);
 
   let hasResult = $derived(shortUrl !== '');
 
   console.log(V1_ENDPOINT_URL);
-  async function shorten(url) {
+  async function shorten(url: string) {
     if (loading || !url) return;
 
     loading = true;
@@ -24,8 +28,12 @@
     try {
       const res = await fetch(V1_ENDPOINT_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          // 'Authorization': `Bearer ${access_token}`,
+         },
         body: JSON.stringify({ url }),
+        credentials: 'include'
       });
 
       if (res.status === 201) {
@@ -43,6 +51,8 @@
         error = { kind: '500', message: 'Server error. Try again in a moment.' };
       } else if (res.status === 429) {
         error = { kind: '429', message: 'Too Many Requests, STOP SPAMMING' };
+      } else if (res.status === 401) {
+        error = { kind: '429', message: 'Unauthorized' }; // TODO: go back to line for the (visitor idea)
       } else {
         error = { kind: '500', message: `Unexpected response (${res.status}).` };
       }

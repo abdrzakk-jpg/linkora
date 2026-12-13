@@ -22,7 +22,7 @@
     <!-- Desktop navigation -->
     <div class="hidden items-center justify-center gap-8 md:flex">
       <a
-        href="/sh"
+        href="/shorturl"
         class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
         Short URL

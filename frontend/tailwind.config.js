@@ -5,7 +5,7 @@ export default {
     extend: {
       colors: {
         primary: "#2BAFC0",
-        secondary: "#06D6A0",
+        success: "#06D6A0",
         warning: "#FFC43D",
         error: "#E83151",
       },

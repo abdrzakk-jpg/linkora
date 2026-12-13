@@ -13,14 +13,14 @@ async function signinApi(username:string, password:string){
                 'Content-Type': 'application/x-www-form-urlencoded',
                 'accept': 'application/json'
              },
-             body
+             body,
+             credentials: "include"
         })
-        if(!response.ok){
-            throw new Error(`HTTP Error: ${response.status}`);
-        }
+        
         return response
+
     }catch(exc){
-        console.info(exc)
+        console.warn(exc)
     }
 }
 
