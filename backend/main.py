@@ -1,4 +1,6 @@
 
+from app.controllers import validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from slowapi import _rate_limit_exceeded_handler
@@ -8,7 +10,6 @@ from app.utils import src
 from app.api import v1_redirect, v1_short_url, v2_signup, v2_signin  # import routers
 from app.db import Base, engine
 from app.core import (limiter, allowed_origins, settings as env, logger)
-
 
 # creating FastAPI instance 
 app = FastAPI(
@@ -60,6 +61,7 @@ app.include_router(v2_signin.router)
 
 
 
+app.add_exception_handler(RequestValidationError, handler=validation_exception_handler)
 app.add_exception_handler(RateLimitExceeded, handler=_rate_limit_exceeded_handler)
 
 logger.success(f"<{file}>:: Status: ALIVE")

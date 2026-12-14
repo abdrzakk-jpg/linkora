@@ -1,6 +1,7 @@
 
 
 
+from pydantic import ValidationError
 from sqlalchemy.exc import IntegrityError
 from app.core import logger
 from app.schemas.RequestSchemas import UserSignUpSchema
@@ -40,6 +41,13 @@ async def signup(request: Request, user: UserSignUpSchema, db: Session = Depends
             content={"detail": "Account Created Successfuly !"}
         )
     
+    except ValidationError as exc:
+        print(exc.errors())
+        raise HTTPException(
+            detail="Please Fill All Fields Correctly",
+            status_code=status.HTTP_404_NOT_FOUND
+        )
+        
     except IntegrityError as exc: # Raise IF Either Email/username taken
         detail = "Account Creation Faild."
         error_code = exc.orig.pgcode

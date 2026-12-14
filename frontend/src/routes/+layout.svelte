@@ -2,6 +2,7 @@
   // import Navbar from '#lib/components/Navbar.svelte';
   import "../app.css";
   import Navbar from '#lib/components/Navbar.svelte'
+  import {Toaster} from "svelte-sonner";
   let { children } = $props();
 </script>
 <svelte:head>
@@ -10,4 +11,6 @@
 </svelte:head>
 
 <Navbar />
+<!-- Toaster should always be rendered -->
+<Toaster theme="system" position="top-right" richColors />
 {@render children()}

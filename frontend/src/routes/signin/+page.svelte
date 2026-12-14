@@ -1,11 +1,9 @@
 <script lang="ts">
     import { goto } from "$app/navigation";
-    import { enhance } from "$app/forms";
     import { signinApi } from "#lib/scripts/APIs.ts";
-    import { Toaster, toast } from "svelte-sonner";
+    import { toast } from "svelte-sonner";
     import Input from "#lib/components/ui/input/input.svelte";
     import Button from "#lib/components/ui/button/button.svelte";
-    import "../../app.css";
     import {
         faCircleXmark,
         faEye,
@@ -18,13 +16,14 @@
     import Checkbox from "#lib/components/ui/checkbox/checkbox.svelte";
 
 
-    let username = $state("");
-    let password = $state("");
+    let username = $state(""); 
+    let password = $state(""); 
     let remember = $state(false);
     let showPassword = $state(false);
 
     let loading = $state(false);
     let error = $state<string | null>(null);
+    let resMsg= $state<string | null>(null);
 
     async function handleSubmit(event: SubmitEvent) {
         event.preventDefault();
@@ -34,14 +33,15 @@
         error = null;
 
         try {
-            await signinApi(username, password).then(async response=>{
+            await signinApi(username, password, remember).then(async response=>{
                 let data = await response.json();
                 
-                let resMsg = data.detail["detail"]
+                let resMsg = data.detail
 
                 if (response.ok) {
                     toast.success(resMsg);
                     setTimeout(() => {
+                    	toast.loading("Redirecting To Dashboard...")
                         goto("/");
                     }, 1000);
                 } else {
@@ -54,13 +54,13 @@
             });
 
         } catch (err) {
-            const message =
-                err instanceof Error
-                    ? err.message
-                    : "Unkown Error Occured";
+            var message ="";
+        	if(err instanceof Error){
+          		message="Can not connect with the Server, Please Try Again"
+         
+         	}else message="Unkown Error Occured"
+          
             error = message;
-            console.log(error);
-            
             toast.error(message);
         } finally {
             loading = false;
@@ -75,9 +75,7 @@
         content="سجل دخولك إلى Linkora لتقليل روابطك وإدارتها بسهولة" />
 </svelte:head>
 
-<!-- Toaster should always be rendered -->
 
-<Toaster theme="system" position="top-right" />
 <div
     class="min-h-screen bg-[#f5f5f7] dark:bg-black text-[#1d1d1f] dark:text-[#f5f5f7] font-body transition-colors flex items-center justify-center py-8 px-4">
     <div class="w-full max-w-[420px]">
@@ -130,7 +128,7 @@
                         
                     </label>
 
-                    <Input placeholder="username" id="username" type="text" bind:value={username} disabled={loading} />
+                    <Input required placeholder="username" id="username" type="text" bind:value={username} disabled={loading} />
                 </div>
 
                 <!-- Password Field with Show/Hide Toggle -->
@@ -149,6 +147,7 @@
                     </div>
                     <div class="relative">
                         <Input
+                        	required
                             placeholder="Strong Password"
                             id="password"
                             type={showPassword ? "text" : "password"}
