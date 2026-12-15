@@ -5,10 +5,10 @@
 from datetime import datetime
 from pydantic import BaseModel
 
-class Token(BaseModel):
+class TokenScheme(BaseModel):
     token: str
     
-class TokenData(BaseModel):
+class TokenDataScheme(BaseModel):
     id: str
     exp: datetime
 

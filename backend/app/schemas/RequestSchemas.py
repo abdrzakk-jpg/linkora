@@ -28,4 +28,4 @@ class UserSignUpSchema(BaseModel):
 class UserSignInSchema(BaseModel):
     username: str 
     password: str 
-    remember: bool
+    remember: str # coz it sent by cookies(wich except only strings)

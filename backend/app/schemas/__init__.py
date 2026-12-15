@@ -2,4 +2,4 @@
 
 from .RequestSchemas import URLRequest, URL, UserSignUpSchema, UserSignInSchema
 from .ResponseSchemas import Response
-from .TokenSchemas import TokenData, Token
+from .TokenSchemas import TokenDataScheme, TokenScheme
