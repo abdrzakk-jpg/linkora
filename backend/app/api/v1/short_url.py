@@ -4,12 +4,13 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Request
 from sqlalchemy.orm.session import Session
 from sqlalchemy.exc import OperationalError
-from app.utils import valid_url, gen_url_id, create_redirect_url, src, pyellow, pgreen, pred
+from app.utils import valid_url, gen_url_id, create_redirect_url, src
 from app import models
 from app.models import Url, User
 from app.db import get_db
 from app.schemas import  Response, URL
-from app.core import limiter, redis, logger, get_user
+from app.core import limiter, redis, logger
+from app.security import get_user
 
 
 router = APIRouter(

@@ -16,8 +16,8 @@
     import Checkbox from "#lib/components/ui/checkbox/checkbox.svelte";
 
 
-    let username = $state(""); 
-    let password = $state(""); 
+    let username = $state("abdo"); 
+    let password = $state("abdo"); 
     let remember = $state(false);
     let showPassword = $state(false);
 
@@ -34,16 +34,19 @@
 
         try {
             await signinApi(username, password, remember).then(async response=>{
+                
                 let data = await response.json();
                 
-                let resMsg = data.detail
+                resMsg = data.detail
 
                 if (response.ok) {
                     toast.success(resMsg);
                     setTimeout(() => {
-                    	toast.loading("Redirecting To Dashboard...")
+                    	toast.info("Redirecting To Dashboard...")
                         goto("/");
                     }, 1000);
+                } else if (response.status == 409){
+                    toast.error("Spamming is prohibited")
                 } else {
                     error =
                         resMsg ||
@@ -55,6 +58,8 @@
 
         } catch (err) {
             var message ="";
+            console.error(error);
+            
         	if(err instanceof Error){
           		message="Can not connect with the Server, Please Try Again"
          

@@ -17,7 +17,6 @@ from app.db import get_db
 from app.core import  limiter
 
 
-
 router = APIRouter(
     prefix="/v2"
 )
@@ -40,7 +39,7 @@ async def signin(request: Request, user: UserSignInSchema, db: Session = Depends
                 new_access_token: TokenScheme = AccessToken().create_token(token_data)
                 new_refresh_token: TokenScheme = RefreshToken().create_token(token_data)
                 
-                response = JSONResponse(content={'detail': "Logged In Successfuly", "new_refresh_token":new_refresh_token.token}, status_code=status.HTTP_200_OK) # TODO: remove `new_refresh_token` key
+                response = JSONResponse(content={'detail': "Logged In Successfuly"}, status_code=status.HTTP_200_OK)
                 # send `aceess_token with cookies`
                 response.set_cookie(
                     key="access_token",

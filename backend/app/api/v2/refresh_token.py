@@ -4,16 +4,12 @@
 from typing import Annotated
 from fastapi.responses import JSONResponse
 from app.schemas import TokenScheme
-from pydantic import BaseModel
-from app.security.tokens import RefreshToken, credentials_exception, AccessToken
+from app.security import RefreshToken, credentials_exception, AccessToken
 from app.core import logger
-from app.models import User
 from fastapi.requests import Request
-from fastapi import status, HTTPException, Depends, Cookie
+from fastapi import status, HTTPException, Cookie
 from fastapi import APIRouter
-from sqlalchemy.orm import Session
 from app.utils import src
-from app.db import get_db
 from app.core import  limiter
 
 
@@ -23,23 +19,20 @@ router = APIRouter(
 )
 file = src(__file__)
 
-class RefreshTokenScheme(BaseModel):
-    token: str
-    
+
 @router.post("/refresh_token", status_code=status.HTTP_200_OK)
 @limiter.limit("5/minute")
-async def signin(request: Request, refresh_token: RefreshTokenScheme, remember: Annotated[str, Cookie()]='0'):
+async def signin(request: Request, refresh_token: Annotated[str, Cookie()], remember: Annotated[str, Cookie()]='0'):
     "refresh token endpoint"
     try:
         token = RefreshToken()
-        
-        token_data = token.verify_token(refresh_token.token, credentials_exception).model_dump()
+        token_data = token.verify_token(refresh_token, credentials_exception).model_dump() # verify token then return its Data
         
         if token_data: # if check refresh_token successded
             new_access_token: TokenScheme = AccessToken().create_token(token_data)
             new_refresh_token: TokenScheme = RefreshToken().create_token(token_data)
             
-            response = JSONResponse(content={'detail': "Token Refreshed", "remember": remember}, status_code=status.HTTP_200_OK) # TODO: remove `new_refresh_token` key
+            response = JSONResponse(content={'detail': "Token Refreshed !"}, status_code=status.HTTP_200_OK)
             
             # send `aceess_token with cookies`
             response.set_cookie(

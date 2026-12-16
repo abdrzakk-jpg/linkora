@@ -2,11 +2,9 @@
   import CardHeader from './CardHeader.svelte';
   import UrlForm from './UrlForm.svelte';
   import ResultBlock from './ResultBlock.svelte';
-
-
-  let access_token = $props()
+  import { sendRequest } from '#lib/scripts/APIs.ts';
   
-  console.info(access_token)
+
   let V1_ENDPOINT_URL = import.meta.env.VITE_V1_SHORT_ENDPOINT  
   
   let shortUrl: string = $state("");
@@ -16,7 +14,6 @@
 
   let hasResult = $derived(shortUrl !== '');
 
-  console.log(V1_ENDPOINT_URL);
   async function shorten(url: string) {
     if (loading || !url) return;
 
@@ -26,15 +23,7 @@
     urlValid = null;
     
     try {
-      const res = await fetch(V1_ENDPOINT_URL, {
-        method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
-          // 'Authorization': `Bearer ${access_token}`,
-         },
-        body: JSON.stringify({ url }),
-        credentials: 'include'
-      });
+      const res = await sendRequest(V1_ENDPOINT_URL, "POST", JSON.stringify({url}))
 
       if (res.status === 201) {
         const data = await res.json();

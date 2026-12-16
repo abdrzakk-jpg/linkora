@@ -1,9 +1,9 @@
 
 
 export function load({cookies}){
-    const access_token = cookies.get("access_token")
+    const remember = cookies.get("remember")
 
     return {
-        access_token:access_token
+        remember:remember
     } 
 }
