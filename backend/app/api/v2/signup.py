@@ -16,12 +16,10 @@ from app.db import get_db
 from app.core.config import settings as env, limiter
 
 
-router = APIRouter(
-    prefix="/v2"
-)
+signup_router = APIRouter()
 file = src(__file__)
 
-@router.post("/signup", status_code=status.HTTP_201_CREATED)
+@signup_router.post("/signup", status_code=status.HTTP_201_CREATED)
 @limiter.limit("5/minute")
 async def signup(request: Request, user: UserSignUpSchema, db: Session = Depends(get_db)):
     try:

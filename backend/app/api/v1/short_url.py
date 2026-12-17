@@ -1,6 +1,4 @@
 
-
-
 from fastapi import APIRouter, Depends, HTTPException, status, Request
 from sqlalchemy.orm.session import Session
 from sqlalchemy.exc import OperationalError
@@ -13,13 +11,10 @@ from app.core import limiter, redis, logger
 from app.security import get_user
 
 
-router = APIRouter(
-    prefix="/v1"
-)
 file = src(__file__)
+shorturl_router = APIRouter()
 
-
-@router.post("/sh", status_code=status.HTTP_201_CREATED, response_model=Response)
+@shorturl_router.post("/sh", status_code=status.HTTP_201_CREATED, response_model=Response)
 @limiter.limit("15/minute")
 async def url_short( request: Request, db: Session = Depends(get_db), user: User = Depends(get_user), url: URL = Depends(valid_url)):
     # Create New Redirect-URL

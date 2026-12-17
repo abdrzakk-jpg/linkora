@@ -17,12 +17,10 @@ from app.db import get_db
 from app.core import  limiter
 
 
-router = APIRouter(
-    prefix="/v2"
-)
-file = src(__file__)
+signin_router = APIRouter()
 
-@router.post("/signin", status_code=status.HTTP_200_OK)
+file = src(__file__)
+@signin_router.post("/signin", status_code=status.HTTP_200_OK)
 @limiter.limit("5/minute")
 async def signin(request: Request, user: UserSignInSchema, db: Session = Depends(get_db)):
     try:

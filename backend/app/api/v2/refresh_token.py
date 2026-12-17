@@ -13,14 +13,11 @@ from app.utils import src
 from app.core import  limiter
 
 
-
-router = APIRouter(
-    prefix="/v2"
-)
+refresh_router = APIRouter()
 file = src(__file__)
 
 
-@router.post("/refresh_token", status_code=status.HTTP_200_OK)
+@refresh_router.post("/refresh_token", status_code=status.HTTP_200_OK)
 @limiter.limit("5/minute")
 async def signin(request: Request, refresh_token: Annotated[str, Cookie()], remember: Annotated[str, Cookie()]='0'):
     "refresh token endpoint"

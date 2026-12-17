@@ -2,7 +2,6 @@
 from fastapi.requests import Request
 from fastapi import status, HTTPException, Depends
 from fastapi.responses import RedirectResponse
-from fastapi import APIRouter
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 from app.core import logger
@@ -10,15 +9,17 @@ from app.utils import src
 from app import models
 from app.db import get_db
 from app.core.config import settings as env, redis, limiter
+from fastapi import APIRouter
 
 
 
-router = APIRouter(
-    prefix="/v1"
-)
 file = src(__file__)
 
-@router.get("/re/{id}", status_code=status.HTTP_307_TEMPORARY_REDIRECT)
+
+redirect_router = APIRouter()
+
+
+@redirect_router.get("/re/{id}", status_code=status.HTTP_307_TEMPORARY_REDIRECT)
 @limiter.limit("20/minute")
 async def redirecting(id: str,  request: Request, db: Session = Depends(get_db)):
     """ Redirect The to original URL """
