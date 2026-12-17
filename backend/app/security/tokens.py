@@ -27,7 +27,7 @@ class AccessToken(Token):
     def create_token(self, payload:dict):
         
         if payload:
-            exp = datetime.now(timezone.utc) + timedelta(seconds=20)
+            exp = datetime.now(timezone.utc) + timedelta(minutes=30)
             payload.update({"exp":exp})
             token = jwt.encode(payload=payload, key=env.JWT_SECRET_PASSWORD, algorithm=env.JWT_ALGORITHM)
             return TokenScheme(token=token)
@@ -60,7 +60,7 @@ class RefreshToken(AccessToken):
     def __init__(self):...
     def create_token(self, payload:dict):
         if payload:
-            exp = datetime.now(timezone.utc) + timedelta(seconds=30) # TODO: FIX AFTER TESTING 
+            exp = datetime.now(timezone.utc) + timedelta(days=30) 
             payload.update({"exp":exp})
             token = jwt.encode(payload=payload, key=env.JWT_SECRET_PASSWORD, algorithm=env.JWT_ALGORITHM)
             return TokenScheme(token=token)
