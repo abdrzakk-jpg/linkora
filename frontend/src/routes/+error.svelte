@@ -4,7 +4,7 @@
 <script lang="ts">
     import { page } from "$app/state";
     import MultiErrorCard from "#lib/components/MultiErrorCard.svelte";
-    import { errMessagesObj } from "../../static/errorMessages";
+    import { errMessagesObj } from "/static/errorMessages";
     import { onMount } from "svelte";
 
     let page_status: number = $state(page.status);
