@@ -4,7 +4,7 @@
 from pydantic import ValidationError
 from sqlalchemy.exc import IntegrityError
 from app.core import logger
-from app.schemas.RequestSchemas import UserSignUpSchema
+from app.schemas import UserSignUpSchema
 from fastapi.responses import JSONResponse
 from app.models import User
 from fastapi.requests import Request
@@ -22,6 +22,7 @@ file = src(__file__)
 @signup_router.post("/signup", status_code=status.HTTP_201_CREATED)
 @limiter.limit("5/minute")
 async def signup(request: Request, user: UserSignUpSchema, db: Session = Depends(get_db)):
+    "take user informations (username,email,password) and register it if no conflicts found"
     try:
         new_user = User(
             username = user.username,

@@ -1,8 +1,7 @@
 
 #* Define Schema of Expected Inputs
 
-from pydantic.fields import Field
-from pydantic import BaseModel, HttpUrl, EmailStr
+from pydantic import BaseModel, HttpUrl
 
 
 # url schema (for req&res)
@@ -16,16 +15,3 @@ class URL(BaseModel):
 class URLRequest(BaseModel):
     """Request Structure (url only)"""
     url: HttpUrl
-
-
-# User Schmeas (For Req's & Res)
-
-class UserSignUpSchema(BaseModel):
-    email: EmailStr = Field(min_length=3)
-    username: str = Field(min_length=3)
-    password: str = Field(min_length=3)
-    
-class UserSignInSchema(BaseModel):
-    username: str 
-    password: str 
-    remember: bool

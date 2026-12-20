@@ -5,7 +5,7 @@ import argon2
 from app.schemas.TokenSchemas import TokenScheme
 from app.security.tokens import AccessToken, RefreshToken
 from app.core import logger
-from app.schemas.RequestSchemas import UserSignInSchema
+from app.schemas import UserSignInSchema
 from fastapi.responses import JSONResponse
 from app.models import User
 from fastapi.requests import Request
@@ -23,6 +23,7 @@ file = src(__file__)
 @signin_router.post("/signin", status_code=status.HTTP_200_OK)
 @limiter.limit("5/minute")
 async def signin(request: Request, user: UserSignInSchema, db: Session = Depends(get_db)):
+    "login the user with the recieved data (username,password) and return login-credentials if no conflicts found"
     try:
         
         check_credentials_query = db.query(User).filter(User.username == user.username)

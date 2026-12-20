@@ -17,7 +17,7 @@ shorturl_router = APIRouter()
 @shorturl_router.post("/sh", status_code=status.HTTP_201_CREATED, response_model=Response)
 @limiter.limit("15/minute")
 async def url_short( request: Request, db: Session = Depends(get_db), user: User = Depends(get_user), url: URL = Depends(valid_url)):
-    # Create New Redirect-URL
+    "Create New Redirect-URL"
     try:
         # check the cache first
         base_url = request.base_url._url # base url 
